@@ -71,6 +71,7 @@ legend{font-weight:600;font-size:13.5px;padding:0 6px}
 .rad{font-weight:400;margin:6px 0;cursor:pointer}
 .rad input{display:inline-block;width:auto;margin:0 8px 0 0;accent-color:var(--pri)}
 .rad small{color:var(--mut)}
+.pshow .row{flex-wrap:nowrap}
 .pshow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--pri-l);border:1px solid var(--line);border-radius:var(--r-s);padding:8px 12px;margin-bottom:14px;font-weight:600}
 
 /* tugmalar */
@@ -178,7 +179,7 @@ ul{margin:4px 0 14px;padding-left:20px}li{margin:3px 0}
 <section id="s1" class="card">
   <div id="resume" class="resume" hidden></div>
   <h2>Mashqni boshlash</h2>
-  <div id="pshow" class="pshow" hidden><span id="ptxt"></span><button id="pedit" class="btn alt sm" type="button">O’zgartirish</button></div>
+  <div id="pshow" class="pshow" hidden><span id="ptxt"></span><span class="row" style="margin:0"><button id="pedit" class="btn alt sm" type="button">O’zgartirish</button><button id="pout" class="btn alt sm" type="button">Chiqish</button></span></div>
   <div id="pform">
     <label>F.I.SH.<input id="fish" autocomplete="name" placeholder="Masalan: Aliyev Jasur Alisher o’g’li"></label>
     <label>Guruh<input id="guruh" placeholder="Masalan: 301-guruh"></label>
@@ -361,6 +362,14 @@ function syncProfile(){
   $("#ptxt").textContent="👤 "+$("#fish").value.trim()+" · "+$("#guruh").value.trim();
 }
 $("#pedit").onclick=()=>{editing=true;syncProfile();$("#fish").focus()};
+$("#pout").onclick=()=>{
+  if(!confirm("Bu kompyuterdagi saqlangan ma’lumotlar o’chiriladi: ism, guruh, kod, bajarilgan holatlar belgisi va tugallanmagan mashq. Davom etasizmi?"))return;
+  ["vb_user","vb_sess","vb_hist"].forEach(k=>ls.del(k));
+  S=null;clearInterval(tick);updTimer();
+  $("#fish").value=$("#guruh").value=$("#kod").value="";
+  editing=false;$("#resume").hidden=true;$("#e1").textContent="";
+  syncProfile();load();
+};
 $("#kodbtn").onclick=()=>{ls.set("vb_user",userObj());load()};
 const userObj=()=>({fish:$("#fish").value,guruh:$("#guruh").value,kod:$("#kod").value});
 
