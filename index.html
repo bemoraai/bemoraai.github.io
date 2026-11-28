@@ -120,6 +120,7 @@ legend{font-weight:600;font-size:13.5px;padding:0 6px}
 .m{background:var(--card);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
 .u{background:linear-gradient(135deg,var(--pri),#118079);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.sys{align-self:center;max-width:100%;background:none;border:0;box-shadow:none;color:var(--mut);font-size:13px;padding:4px 8px;text-align:center}
 .typing{display:flex;gap:5px;align-items:center;padding:14px 16px}
 .typing i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:bl 1.2s infinite}
 .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
@@ -373,15 +374,17 @@ function start(c){
   save();enterChat();
 }
 function fillPatient(){
-  const c=S.cur,m=/(\d+)\s*yoshli\s*(erkak|ayol|bola|qiz)/i.exec(c.intro||"");
-  const av={erkak:"👨",ayol:"👩",bola:"🧒",qiz:"👧"};
-  $("#av").textContent=m?av[m[2].toLowerCase()]:"🧑";
-  $("#ctitle").textContent=m?m[2][0].toUpperCase()+m[2].slice(1).toLowerCase()+" bemor, "+m[1]+" yosh":"Virtual bemor";
+  const c=S.cur,m=/(\d+)\s*yoshli\s+(?:[^\s,.]+\s+){0,2}?(erkak|ayol|bola|qiz|yigit|o['’]g['’]il)/i.exec(c.intro||"");
+  const g=m?m[2].toLowerCase().replace(/['’]/g,"'"):"";
+  const av={erkak:"👨",yigit:"👨",ayol:"👩",qiz:"👩",bola:"🧒","o'g'il":"🧒"};
+  const nm={erkak:"Erkak",yigit:"Erkak",ayol:"Ayol",qiz:"Qiz","o'g'il":"Bola",bola:"Bola"};
+  $("#av").textContent=m?av[g]:"🧑";
+  $("#ctitle").textContent=m?nm[g]+" bemor, "+m[1]+" yosh":"Virtual bemor";
   $("#pmeta").textContent=c.fan+" · "+c.level;$("#intro").textContent=c.intro||"";
 }
 function enterChat(){
   fillPatient();
-  const log=$("#log");log.innerHTML="";S.msgs.forEach(m=>add(m.r,m.t));
+  const log=$("#log");log.innerHTML="";S.msgs.forEach(m=>add(m.r,m.t));if(!S.msgs.length)add("sys","Bemor sizni kutmoqda. Salomlashib, o’z savolingizni bering.");
   $("#e2").textContent="";$("#inp").value="";
   const hb=$("#hintbox");hb.hidden=!S.hint;hb.textContent=S.hint||"";
   $("#hintbtn").hidden=S.mode==="imtihon";updHintBtn();
