@@ -53,7 +53,7 @@ p{margin:0 0 10px}
 
 /* bosqich ko'rsatkichi */
 .steps{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
-.steps span{font-size:13px;padding:5px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--mut);transition:background .2s,border-color .2s,box-shadow .2s}
+.steps span{font-size:13px;padding:5px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--mut);transition:background .2s,border-color .2s,box-shadow .2s,color .2s}
 .steps span.dn{color:var(--pri);border-color:var(--pri);background:var(--pri-l)}
 .steps span.on{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600;box-shadow:0 2px 8px rgba(13,107,103,.35)}
 
@@ -97,6 +97,7 @@ legend{font-weight:600;font-size:13.5px;padding:0 6px}
 .fan:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:var(--pri)}
 .fan .ico{width:48px;height:48px;border-radius:14px;background:var(--pri-l);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:6px}
 .fan b{font-size:15.5px}.fan small{color:var(--mut)}
+.fan small.sub{margin-bottom:0;font-size:12.5px}
 .prog{height:6px;background:var(--bub);border-radius:3px;margin-top:auto;overflow:hidden}.fan small{margin-bottom:10px}
 .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),#3cc0b6);border-radius:3px;transition:width .4s var(--ease)}
 .case{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;padding:14px 16px;
@@ -169,32 +170,42 @@ ul{margin:4px 0 14px;padding-left:20px}li{margin:3px 0}
 @media(pointer:coarse){.btn{min-height:44px}.btn.sm{min-height:38px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{header,.steps,#again,#prt,.noprint{display:none!important}body{background:#fff;color:#000}.card{border:0;box-shadow:none}}
+.lang{display:flex;gap:4px;opacity:1}
+.lang button{font:600 12px/1 inherit;font-family:inherit;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 10px;cursor:pointer}
+.lang button:hover{background:rgba(255,255,255,.28)}
+.lang button.on{background:#fff;color:#0a514e}
+
 </style>
 </head>
 <body>
-<header><b>Virtual bemor</b><span id="timer" hidden></span><span>Faqat o’qitish uchun. Davolash tavsiyasi emas.</span></header>
+<header>
+  <b data-i="brand">Virtual bemor</b>
+  <span id="timer" hidden></span>
+  <span id="lang" class="lang"><button type="button" data-l="uz">UZ</button><button type="button" data-l="ru">RU</button><button type="button" data-l="en">EN</button></span>
+  <span data-i="note"></span>
+</header>
 <main>
-<nav id="steps" class="steps"><span>1 Yo’nalish</span><span>2 Suhbat</span><span>3 Xulosa</span><span>4 Natija</span></nav>
+<nav id="steps" class="steps"><span data-i="st1"></span><span data-i="st2"></span><span data-i="st3"></span><span data-i="st4"></span></nav>
 
 <section id="s1" class="card">
   <div id="resume" class="resume" hidden></div>
-  <h2>Mashqni boshlash</h2>
-  <div id="pshow" class="pshow" hidden><span id="ptxt"></span><span class="row" style="margin:0"><button id="pedit" class="btn alt sm" type="button">O’zgartirish</button><button id="pout" class="btn alt sm" type="button">Chiqish</button></span></div>
+  <h2 data-i="startTitle"></h2>
+  <div id="pshow" class="pshow" hidden><span id="ptxt"></span><span class="row" style="margin:0"><button id="pedit" class="btn alt sm" type="button" data-i="edit"></button><button id="pout" class="btn alt sm" type="button" data-i="out"></button></span></div>
   <div id="pform">
-    <label>F.I.SH.<input id="fish" autocomplete="name" placeholder="Masalan: Aliyev Jasur Alisher o’g’li"></label>
-    <label>Guruh<input id="guruh" placeholder="Masalan: 301-guruh"></label>
+    <label><span data-i="fish"></span><input id="fish" autocomplete="name" data-ip="fishPh"></label>
+    <label><span data-i="guruh"></span><input id="guruh" data-ip="guruhPh"></label>
   </div>
   <div id="kodbox" hidden>
-    <label>Guruh kodi<input id="kod" autocomplete="off" placeholder="O’qituvchi bergan kod"></label>
-    <button id="kodbtn" class="btn alt" type="button">Holatlarni yuklash</button>
+    <label><span data-i="kod"></span><input id="kod" autocomplete="off" data-ip="kodPh"></label>
+    <button id="kodbtn" class="btn alt" type="button" data-i="kodBtn"></button>
   </div>
   <fieldset>
-    <legend>Rejim</legend>
-    <label class="rad"><input type="radio" name="mode" value="mashq" checked>Mashq <small>maslahat bor, vaqt cheklanmagan</small></label>
-    <label class="rad"><input type="radio" name="mode" value="imtihon">Imtihon <small>20 daqiqa, maslahatsiz</small></label>
+    <legend data-i="mode"></legend>
+    <label class="rad"><input type="radio" name="mode" value="mashq" checked><span data-i="mPractice"></span> <small data-i="mPracticeD"></small></label>
+    <label class="rad"><input type="radio" name="mode" value="imtihon"><span data-i="mExam"></span> <small data-i="mExamD"></small></label>
   </fieldset>
-  <h3 id="ch">Yo’nalishni tanlang</h3>
-  <div id="cases">Yuklanmoqda...</div>
+  <h3 id="ch" data-i="pickFan"></h3>
+  <div id="cases"></div>
   <div id="e1" class="err"></div>
 </section>
 
@@ -212,141 +223,242 @@ ul{margin:4px 0 14px;padding-left:20px}li{margin:3px 0}
       <div id="log" aria-live="polite"></div>
       <div id="hintbox" class="hint" hidden></div>
       <div class="row chatbar">
-        <textarea id="inp" rows="2" placeholder="Bemorga savol bering"></textarea>
-        <button id="send" class="btn">Yuborish</button>
+        <textarea id="inp" rows="2" data-ip="inpPh"></textarea>
+        <button id="send" class="btn" data-i="send"></button>
       </div>
       <div id="e2" class="err"></div>
     </div>
     <aside class="card side">
-      <h3>Tekshiruv buyurtma qilish</h3>
+      <h3 data-i="exTitle"></h3>
       <div id="exlist"></div>
       <div id="orders"></div>
       <div class="row wrap">
-        <button id="hintbtn" class="btn alt">Maslahat</button>
-        <button id="fin" class="btn">Xulosa yozish</button>
+        <button id="hintbtn" class="btn alt"></button>
+        <button id="fin" class="btn" data-i="fin"></button>
       </div>
     </aside>
   </div>
 </section>
 
 <section id="s3" class="card" hidden>
-  <h2>Xulosa</h2>
-  <label>Taxminiy tashxis<textarea id="k1" rows="2"></textarea></label>
-  <label>Differensial tashxis<textarea id="k2" rows="2"></textarea></label>
-  <label>Davo rejasi<textarea id="k3" rows="4"></textarea></label>
-  <div class="row"><button id="back" class="btn alt">Suhbatga qaytish</button><button id="ev" class="btn">Yuborish va baholash</button></div>
+  <h2 data-i="concl"></h2>
+  <label><span data-i="k1"></span><textarea id="k1" rows="2"></textarea></label>
+  <label><span data-i="k2"></span><textarea id="k2" rows="2"></textarea></label>
+  <label><span data-i="k3"></span><textarea id="k3" rows="4"></textarea></label>
+  <div class="row"><button id="back" class="btn alt" data-i="backChat"></button><button id="ev" class="btn" data-i="submit"></button></div>
   <div id="e3" class="err"></div>
 </section>
 
 <section id="s4" class="card" hidden>
-  <h2>Natija</h2>
+  <h2 data-i="result"></h2>
   <div class="big" id="tot"></div>
   <p id="cmp" style="color:var(--mut);margin:4px 0 12px"></p>
   <table id="crit"></table>
   <div id="det"></div>
-  <div class="row"><button id="again" class="btn">Yangi holat</button><button id="prt" class="btn alt">Chop etish</button></div>
+  <div class="row"><button id="again" class="btn" data-i="newCase"></button><button id="prt" class="btn alt" data-i="print"></button></div>
 </section>
 
 </main>
 <script>
 const API="https://script.google.com/macros/s/AKfycby4VBTrOO-QA5ibi6kn5qB-zqimeP99_9LREc-k01VPfKx65pKEvSKXXThyrko0f1o/exec";
 const $=s=>document.querySelector(s);
-const NAMES={anamnez:"Anamnez",tekshiruv:"Tekshiruv tanlovi",tashxis:"Tashxis",davo_rejasi:"Davo rejasi",muloqot:"Muloqot"};
-const EXAM_MIN=20,HINT_MAX=3;
-let S=null,busy=false,allCases=[],fan="",tick=null,EX=[];
-
 const ls={
   get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
   del(k){try{localStorage.removeItem(k)}catch(e){}}
 };
+
+/* ====== TILLAR ====== */
+const I18N={
+uz:{
+ brand:"Virtual bemor",note:"Faqat o’qitish uchun. Davolash tavsiyasi emas.",
+ st1:"1 Yo’nalish",st2:"2 Suhbat",st3:"3 Xulosa",st4:"4 Natija",
+ startTitle:"Mashqni boshlash",fish:"F.I.SH.",fishPh:"Masalan: Aliyev Jasur Alisher o’g’li",guruh:"Guruh",guruhPh:"Masalan: 301-guruh",
+ kod:"Guruh kodi",kodPh:"O’qituvchi bergan kod",kodBtn:"Holatlarni yuklash",
+ mode:"Rejim",mPractice:"Mashq",mPracticeD:"maslahat bor, vaqt cheklanmagan",mExam:"Imtihon",mExamD:"20 daqiqa, maslahatsiz",
+ pickFan:"Yo’nalishni tanlang",loading:"Yuklanmoqda...",nCases:"{n} ta holat",nDone:", {d} tasi bajarilgan",
+ randomAll:"Tasodifiy holat (hamma yo’nalishdan)",random:"Tasodifiy holat",back:"← Yo’nalishlar",start:"Boshlash",retry:"Qayta",last:"oxirgi",
+ edit:"O’zgartirish",out:"Chiqish",outConfirm:"Bu kompyuterdagi saqlangan ma’lumotlar o’chiriladi: ism, guruh, kod, bajarilgan holatlar belgisi va tugallanmagan mashq. Davom etasizmi?",
+ noCasesFan:"Bu yo’nalishda tasdiqlangan holat yo’q.",noCases:"Hozircha tasdiqlangan holat yo’q.",needUser:"Avval F.I.SH. (ism va familiya) va guruhni kiriting",
+ resumeT:"Yakunlanmagan mashq bor: ",resumeI:"{n} ta xabar, {m} rejimi",resume:"Davom ettirish",discard:"O’chirish",
+ lv_ok:"Oson",lv_mid:"O’rta",lv_hard:"Qiyin",
+ ptitle:"{g} bemor, {a} yosh",vp:"Virtual bemor",g_m:"Erkak",g_f:"Ayol",g_c:"Bola",
+ inpPh:"Bemorga savol bering",send:"Yuborish",waiting:"Bemor sizni kutmoqda. Salomlashib, o’z savolingizni bering.",
+ exTitle:"Tekshiruv buyurtma qilish",reload:"Qayta yuklash",grp0:"Ko’rik va ko’rsatkichlar",grp1:"Laboratoriya",grp2:"Instrumental",grp3:"Tasvir",grp4:"Boshqa",
+ ordersT:"Tekshiruv natijalari",hint:"Maslahat",hintPre:"Maslahat: ",fin:"Xulosa yozish",needChat:"Avval bemor bilan suhbatlashing",
+ timeUp1:"Vaqt tugadi. Suhbat yetarli bo’lmagani uchun mashq bekor qilindi.",timeUp2:"Vaqt tugadi. Xulosani yozib yuboring.",
+ concl:"Xulosa",k1:"Taxminiy tashxis",k2:"Differensial tashxis",k3:"Davo rejasi",backChat:"Suhbatga qaytish",submit:"Yuborish va baholash",grading:"Baholanmoqda...",needConcl:"Tashxis va davo rejasini yozing",
+ result:"Natija",prev:"Oldingi urinish: ",notes:"Suhbat bo’yicha izohlar",you:"Siz: ",pat:"Bemor: ",forgot:"Unutilgan muhim savollar",strong:"Kuchli tomonlar",improve:"Yaxshilash kerak",newCase:"Yangi holat",print:"Chop etish",
+ c_anamnez:"Anamnez",c_tekshiruv:"Tekshiruv tanlovi",c_tashxis:"Tashxis",c_davo_rejasi:"Davo rejasi",c_muloqot:"Muloqot",
+ ce_conn:"Serverga ulanib bo’lmadi. Internetni tekshiring",ce_bad:"Server javobi noto’g’ri",ce_api:"Sahifa sozlanmagan: API manzili kiritilmagan",ce_x:"Xato"},
+ru:{
+ brand:"Виртуальный пациент",note:"Только для обучения. Не медицинская рекомендация.",
+ st1:"1 Направление",st2:"2 Беседа",st3:"3 Заключение",st4:"4 Результат",
+ startTitle:"Начать тренировку",fish:"ФИО",fishPh:"Например: Алиев Жасур Алишерович",guruh:"Группа",guruhPh:"Например: группа 301",
+ kod:"Код группы",kodPh:"Код от преподавателя",kodBtn:"Загрузить случаи",
+ mode:"Режим",mPractice:"Тренировка",mPracticeD:"есть подсказки, время не ограничено",mExam:"Экзамен",mExamD:"20 минут, без подсказок",
+ pickFan:"Выберите направление",loading:"Загрузка...",nCases:"Случаев: {n}",nDone:", выполнено: {d}",
+ randomAll:"Случайный случай (из всех направлений)",random:"Случайный случай",back:"← Направления",start:"Начать",retry:"Ещё раз",last:"последний",
+ edit:"Изменить",out:"Выйти",outConfirm:"Сохранённые на этом компьютере данные будут удалены: имя, группа, код, отметки о пройденных случаях и незавершённая тренировка. Продолжить?",
+ noCasesFan:"В этом направлении нет утверждённых случаев.",noCases:"Утверждённых случаев пока нет.",needUser:"Сначала введите ФИО (имя и фамилию) и группу",
+ resumeT:"Есть незавершённая тренировка: ",resumeI:"сообщений: {n}, режим: {m}",resume:"Продолжить",discard:"Удалить",
+ lv_ok:"Лёгкий",lv_mid:"Средний",lv_hard:"Сложный",
+ ptitle:"Пациент: {g}, {a} {y}",vp:"Виртуальный пациент",g_m:"мужчина",g_f:"женщина",g_c:"ребёнок",
+ inpPh:"Задайте вопрос пациенту",send:"Отправить",waiting:"Пациент ждёт вас. Поздоровайтесь и задайте свой вопрос.",
+ exTitle:"Назначить обследование",reload:"Перезагрузить",grp0:"Осмотр и показатели",grp1:"Лаборатория",grp2:"Инструментальные",grp3:"Визуализация",grp4:"Другое",
+ ordersT:"Результаты обследований",hint:"Подсказка",hintPre:"Подсказка: ",fin:"Написать заключение",needChat:"Сначала побеседуйте с пациентом",
+ timeUp1:"Время вышло. Тренировка отменена: беседа слишком короткая.",timeUp2:"Время вышло. Напишите заключение и отправьте.",
+ concl:"Заключение",k1:"Предварительный диагноз",k2:"Дифференциальный диагноз",k3:"План лечения",backChat:"Вернуться к беседе",submit:"Отправить и оценить",grading:"Оценивается...",needConcl:"Укажите диагноз и план лечения",
+ result:"Результат",prev:"Предыдущая попытка: ",notes:"Комментарии к беседе",you:"Вы: ",pat:"Пациент: ",forgot:"Пропущенные важные вопросы",strong:"Сильные стороны",improve:"Что улучшить",newCase:"Новый случай",print:"Печать",
+ c_anamnez:"Анамнез",c_tekshiruv:"Выбор обследований",c_tashxis:"Диагноз",c_davo_rejasi:"План лечения",c_muloqot:"Коммуникация",
+ ce_conn:"Не удалось подключиться к серверу. Проверьте интернет",ce_bad:"Некорректный ответ сервера",ce_api:"Страница не настроена: не указан адрес API",ce_x:"Ошибка"},
+en:{
+ brand:"Virtual Patient",note:"For training only. Not medical advice.",
+ st1:"1 Specialty",st2:"2 Interview",st3:"3 Summary",st4:"4 Result",
+ startTitle:"Start practice",fish:"Full name",fishPh:"E.g. Jasur Aliyev",guruh:"Group",guruhPh:"E.g. Group 301",
+ kod:"Group code",kodPh:"Code from your teacher",kodBtn:"Load cases",
+ mode:"Mode",mPractice:"Practice",mPracticeD:"hints available, no time limit",mExam:"Exam",mExamD:"20 minutes, no hints",
+ pickFan:"Choose a specialty",loading:"Loading...",nCases:"{n} cases",nDone:", {d} completed",
+ randomAll:"Random case (all specialties)",random:"Random case",back:"← Specialties",start:"Start",retry:"Retry",last:"last",
+ edit:"Edit",out:"Sign out",outConfirm:"Saved data on this computer will be deleted: name, group, code, completed-case marks and any unfinished practice. Continue?",
+ noCasesFan:"No approved cases in this specialty.",noCases:"No approved cases yet.",needUser:"Enter your full name (first and last) and group first",
+ resumeT:"Unfinished practice: ",resumeI:"{n} messages, {m} mode",resume:"Resume",discard:"Discard",
+ lv_ok:"Easy",lv_mid:"Medium",lv_hard:"Hard",
+ ptitle:"{g} patient, {a} years old",vp:"Virtual patient",g_m:"Male",g_f:"Female",g_c:"Child",
+ inpPh:"Ask the patient a question",send:"Send",waiting:"The patient is waiting. Greet them and ask your first question.",
+ exTitle:"Order tests",reload:"Reload",grp0:"Exam & vitals",grp1:"Laboratory",grp2:"Instrumental",grp3:"Imaging",grp4:"Other",
+ ordersT:"Test results",hint:"Hint",hintPre:"Hint: ",fin:"Write summary",needChat:"Talk to the patient first",
+ timeUp1:"Time is up. The session was cancelled because the interview was too short.",timeUp2:"Time is up. Write your summary and submit it.",
+ concl:"Summary",k1:"Working diagnosis",k2:"Differential diagnosis",k3:"Treatment plan",backChat:"Back to interview",submit:"Submit for grading",grading:"Grading...",needConcl:"Enter a diagnosis and treatment plan",
+ result:"Result",prev:"Previous attempt: ",notes:"Interview comments",you:"You: ",pat:"Patient: ",forgot:"Missed key questions",strong:"Strengths",improve:"To improve",newCase:"New case",print:"Print",
+ c_anamnez:"History",c_tekshiruv:"Test selection",c_tashxis:"Diagnosis",c_davo_rejasi:"Treatment plan",c_muloqot:"Communication",
+ ce_conn:"Cannot reach the server. Check your internet connection",ce_bad:"Invalid server response",ce_api:"Page not configured: API address missing",ce_x:"Error"}
+};
+let LANG=ls.get("vb_lang","uz");if(!I18N[LANG])LANG="uz";
+function t(k,v){
+  let s=(I18N[LANG]&&I18N[LANG][k])||I18N.uz[k]||k;
+  if(v)for(const x in v)s=s.split("{"+x+"}").join(v[x]);
+  return s;
+}
+function applyLang(){
+  document.documentElement.lang=LANG;document.title=t("brand");
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+  document.querySelectorAll("[data-ip]").forEach(e=>e.placeholder=t(e.dataset.ip));
+  document.querySelectorAll("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===LANG));
+  if(S)updHintBtn();
+}
+function ageWord(n){
+  if(LANG!=="ru")return"";
+  const m=n%100,d=n%10;
+  return(m>10&&m<20)?"лет":d===1?"год":(d>1&&d<5)?"года":"лет";
+}
+
+const EXAM_MIN=20,HINT_MAX=3;
+let S=null,busy=false,allCases=[],fan="",tick=null,EX=[],editing=false;
 const save=()=>{if(S)ls.set("vb_sess",S)};
 const hist=()=>ls.get("vb_hist",{});
 
 async function api(o){
-  if(!/^https:\/\/script\.google\.com\//.test(API))throw new Error("Sahifa sozlanmagan: API manzili kiritilmagan");
-  const body=Object.assign({kod:$("#kod").value.trim(),fish:$("#fish").value.trim(),guruh:$("#guruh").value.trim()},o);
+  if(!/^https:\/\/script\.google\.com\//.test(API))throw new Error(t("ce_api"));
+  const body=Object.assign({til:S?S.til:LANG,kod:$("#kod").value.trim(),fish:$("#fish").value.trim(),guruh:$("#guruh").value.trim()},o);
   let r;
-  try{r=await fetch(API,{method:"POST",body:JSON.stringify(body)})}catch(e){throw new Error("Serverga ulanib bo’lmadi. Internetni tekshiring")}
+  try{r=await fetch(API,{method:"POST",body:JSON.stringify(body)})}catch(e){throw new Error(t("ce_conn"))}
   let j;
-  try{j=await r.json()}catch(e){throw new Error("Server javobi noto’g’ri")}
-  if(!j.ok){const e=new Error(j.error||"Xato");e.kod=!!j.kod;throw e}
+  try{j=await r.json()}catch(e){throw new Error(t("ce_bad"))}
+  if(!j.ok){const e=new Error(j.error||t("ce_x"));e.kod=!!j.kod;throw e}
   return j;
 }
 function show(id){
   const ids=["s1","s2","s3","s4"],i=ids.indexOf(id);
   ids.forEach(x=>$("#"+x).hidden=x!==id);
+  $("#lang").hidden=id!=="s1";
   [...$("#steps").children].forEach((s,k)=>{s.className=k===i?"on":k<i?"dn":""});
   scrollTo(0,0);
 }
-function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function el(tag,c,x){const e=document.createElement(tag);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function validUser(){return $("#fish").value.trim().split(/\s+/).length>=2&&$("#guruh").value.trim()}
 
 /* ---------- vaqt ---------- */
 const sec=()=>Math.floor((Date.now()-S.t0)/1000);
 const fmt=s=>{s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
 function updTimer(){
-  const t=$("#timer");
-  if(!S){t.hidden=true;return}
-  t.hidden=false;
+  const tm=$("#timer");
+  if(!S){tm.hidden=true;return}
+  tm.hidden=false;
   if(S.mode==="imtihon"){
     const left=EXAM_MIN*60-sec();
-    t.textContent="⏱ "+fmt(left);t.classList.toggle("low",left<=120);
+    tm.textContent="⏱ "+fmt(left);tm.classList.toggle("low",left<=120);
     if(left<=0)timeUp();
-  }else{t.textContent="⏱ "+fmt(sec());t.classList.remove("low")}
+  }else{tm.textContent="⏱ "+fmt(sec());tm.classList.remove("low")}
 }
 function startTimer(){clearInterval(tick);if(!S||S.over){updTimer();return}updTimer();tick=setInterval(updTimer,1000)}
 function stopSession(){clearInterval(tick);S=null;ls.del("vb_sess");updTimer()}
 function timeUp(){
   if(!S||S.over)return;
   S.over=true;clearInterval(tick);$("#timer").textContent="⏱ 00:00";
-  if(S.msgs.length<2){stopSession();show("s1");draw();$("#e1").textContent="Vaqt tugadi. Suhbat yetarli bo’lmagani uchun mashq bekor qilindi.";return}
-  S.stage="concl";save();openConcl("Vaqt tugadi. Xulosani yozib yuboring.");
+  if(S.msgs.length<2){stopSession();show("s1");draw();$("#e1").textContent=t("timeUp1");return}
+  S.stage="concl";save();openConcl(t("timeUp2"));
 }
 
 /* ---------- holatlar ro’yxati ---------- */
-const ICON=f=>{f=f.toLowerCase();return /ko['’]z/.test(f)?"👁️":f.includes("quloq")?"👂":f.includes("teri")?"🧴":f.includes("ichki")?"❤️":f.includes("asab")?"🧠":f.includes("bolalar")?"👶":f.includes("jarroh")?"🩹":f.includes("yuqumli")?"🦠":f.includes("ginekolog")?"🤰":"🩺"};
-const lvl=l=>{l=String(l).toLowerCase();return l.startsWith("oson")?"ok":l.startsWith("qiyin")?"hard":"mid"};
+const ICON=f=>{f=f.toLowerCase();
+  if(/ko['’]z|глаз|ophthal/.test(f))return"👁️";
+  if(/quloq|лор|ent /.test(f))return"👂";
+  if(/teri|кожн|dermat/.test(f))return"🧴";
+  if(/ichki|внутренн|internal/.test(f))return"💊";
+  if(/asab|нервн|neuro/.test(f))return"🧠";
+  if(/bolalar|детск|pediat/.test(f))return"👶";
+  if(/jarroh|хирург|surg/.test(f))return"🩹";
+  if(/yuqumli|инфекц|infect/.test(f))return"🦠";
+  if(/ginekolog|гинеколог|gynec/.test(f))return"🤰";
+  return"🩺"};
+const lvl=l=>{l=String(l).toLowerCase();return l.indexOf("oson")===0?"ok":l.indexOf("qiyin")===0?"hard":"mid"};
 function draw(){
   const box=$("#cases"),h=hist();box.innerHTML="";
   const pick=list=>{const fresh=list.filter(c=>!h[c.id]);const p=fresh.length?fresh:list;start(p[Math.floor(Math.random()*p.length)])};
+  if(!allCases.length){box.textContent=t("noCases");return}
   if(!fan){
-    $("#ch").textContent="Yo’nalishni tanlang";
+    $("#ch").textContent=t("pickFan");
     const g=el("div","fans");
     [...new Set(allCases.map(c=>c.fan))].forEach(f=>{
       const l=allCases.filter(c=>c.fan===f),dn=l.filter(c=>h[c.id]).length;
       const b=el("button","fan");b.type="button";
-      b.append(el("span","ico",ICON(f)),el("b",null,f),el("small",null,l.length+" ta holat"+(dn?", "+dn+" tasi bajarilgan":"")));
+      const c0=l[0];
+      b.append(el("span","ico",ICON(f+" "+(c0.doc||""))),el("b",null,c0.doc||f));
+      if(c0.sub)b.append(el("small","sub",c0.sub));
+      b.append(el("small",null,t("nCases",{n:l.length})+(dn?t("nDone",{d:dn}):"")));
       const bar=el("div","prog"),i=el("i");i.style.width=(dn/l.length*100)+"%";bar.append(i);b.append(bar);
       b.onclick=()=>{fan=f;draw();scrollTo(0,0)};g.append(b);
     });
     box.append(g);
-    const rb=el("button","btn alt","Tasodifiy holat (hamma yo’nalishdan)");rb.style.marginTop="12px";rb.onclick=()=>pick(allCases);box.append(rb);
+    const rb=el("button","btn alt",t("randomAll"));rb.style.marginTop="12px";rb.onclick=()=>pick(allCases);box.append(rb);
     return;
   }
   const list=allCases.filter(c=>c.fan===fan);
-  $("#ch").textContent=fan;
+  $("#ch").textContent=list.length?(list[0].doc||fan):fan;
+  if(!list.length){fan="";draw();return}
   const top=el("div","row wrap");top.style.marginTop="0";
-  const back=el("button","btn alt sm","← Yo’nalishlar");back.onclick=()=>{fan="";draw()};
-  const rb=el("button","btn alt sm","Tasodifiy holat");rb.onclick=()=>pick(list);
+  const back=el("button","btn alt sm",t("back"));back.onclick=()=>{fan="";draw()};
+  const rb=el("button","btn alt sm",t("random"));rb.onclick=()=>pick(list);
   top.append(back,rb);box.append(top);
   const lst=el("div","clist");box.append(lst);
   list.forEach(c=>{
-    const row=el("div","case"),t=el("div"),d=h[c.id],meta=el("small");
-    meta.append(el("span","lv "+lvl(c.level),c.level));
+    const row=el("div","case"),tt=el("div"),d=h[c.id],meta=el("small");
+    const lv=lvl(c.level);
+    meta.append(el("span","lv "+lv,t("lv_"+lv)));
     if(d)meta.append(el("span","dn","✓ "+d.t+" / "+d.m));
-    t.append(el("b",null,c.title),meta);
-    const b=el("button","btn",d?"Qayta":"Boshlash");
+    tt.append(el("b",null,c.title),meta);
+    const b=el("button","btn",d?t("retry"):t("start"));
     b.onclick=()=>start(c);
-    row.append(t,b);lst.append(row);
+    row.append(tt,b);lst.append(row);
   });
 }
 async function load(){
-  const box=$("#cases");box.textContent="Yuklanmoqda...";$("#e1").textContent="";
+  const box=$("#cases");box.textContent=t("loading");$("#e1").textContent="";
   try{
     const j=await api({action:"cases"});
     allCases=j.cases;$("#kodbox").hidden=!j.kod_kerak;
-    if(!allCases.length){box.textContent="Hozircha tasdiqlangan holat yo’q.";return}
+    if(fan&&!allCases.some(c=>c.fan===fan))fan="";
     draw();
   }catch(e){
     box.textContent="";
@@ -354,8 +466,10 @@ async function load(){
     $("#e1").textContent=e.message;
   }
 }
-/* profil: bir marta kiritiladi */
-let editing=false;
+const userObj=()=>({fish:$("#fish").value,guruh:$("#guruh").value,kod:$("#kod").value});
+$("#kodbtn").onclick=()=>{ls.set("vb_user",userObj());load()};
+
+/* profil */
 function syncProfile(){
   const ok=validUser()&&!editing;
   $("#pform").hidden=ok;$("#pshow").hidden=!ok;
@@ -363,39 +477,42 @@ function syncProfile(){
 }
 $("#pedit").onclick=()=>{editing=true;syncProfile();$("#fish").focus()};
 $("#pout").onclick=()=>{
-  if(!confirm("Bu kompyuterdagi saqlangan ma’lumotlar o’chiriladi: ism, guruh, kod, bajarilgan holatlar belgisi va tugallanmagan mashq. Davom etasizmi?"))return;
+  if(!confirm(t("outConfirm")))return;
   ["vb_user","vb_sess","vb_hist"].forEach(k=>ls.del(k));
   S=null;clearInterval(tick);updTimer();
   $("#fish").value=$("#guruh").value=$("#kod").value="";
   editing=false;$("#resume").hidden=true;$("#e1").textContent="";
   syncProfile();load();
 };
-$("#kodbtn").onclick=()=>{ls.set("vb_user",userObj());load()};
-const userObj=()=>({fish:$("#fish").value,guruh:$("#guruh").value,kod:$("#kod").value});
+
+/* til tanlash */
+function setLang(l){LANG=l;ls.set("vb_lang",l);applyLang();syncProfile();checkResume()}
+document.querySelectorAll("#lang button").forEach(b=>b.onclick=()=>{
+  if(S||b.dataset.l===LANG)return;
+  setLang(b.dataset.l);fan="";allCases=[];load();
+});
 
 /* ---------- mashqni boshlash va tiklash ---------- */
 function start(c){
-  if(!validUser()){$("#e1").textContent="Avval F.I.SH. (ism va familiya) va guruhni kiriting";return}
+  if(!validUser()){$("#e1").textContent=t("needUser");return}
   ls.set("vb_user",userObj());editing=false;syncProfile();
   const mode=document.querySelector("input[name=mode]:checked").value;
   $("#e1").textContent="";
-  S={cur:c,msgs:[],orders:[],hints:0,mode:mode,t0:Date.now(),k:{k1:"",k2:"",k3:""},stage:"chat",over:false,hint:""};
+  S={cur:c,msgs:[],orders:[],hints:0,mode:mode,til:LANG,t0:Date.now(),k:{k1:"",k2:"",k3:""},stage:"chat",over:false,hint:""};
   save();enterChat();
 }
 function fillPatient(){
-  const c=S.cur,m=/(\d+)\s*yoshli\s+(?:[^\s,.]+\s+){0,2}?(erkak|ayol|bola|qiz|yigit|o['’]g['’]il)/i.exec(c.intro||"");
-  const g=m?m[2].toLowerCase().replace(/['’]/g,"'"):"";
-  const av={erkak:"👨",yigit:"👨",ayol:"👩",qiz:"👩",bola:"🧒","o'g'il":"🧒"};
-  const nm={erkak:"Erkak",yigit:"Erkak",ayol:"Ayol",qiz:"Qiz","o'g'il":"Bola",bola:"Bola"};
-  $("#av").textContent=m?av[g]:"🧑";
-  $("#ctitle").textContent=m?nm[g]+" bemor, "+m[1]+" yosh":"Virtual bemor";
-  $("#pmeta").textContent=c.fan+" · "+c.level;$("#intro").textContent=c.intro||"";
+  const c=S.cur,g=c.jins;
+  $("#av").textContent=({m:"👨",f:"👩",c:"🧒"})[g]||"🧑";
+  $("#ctitle").textContent=(g&&c.yosh)?t("ptitle",{g:t("g_"+g),a:c.yosh,y:ageWord(c.yosh)}).trim():t("vp");
+  $("#pmeta").textContent=(c.doc||c.fan)+" · "+t("lv_"+lvl(c.level));$("#intro").textContent=c.intro||"";
 }
 function enterChat(){
   fillPatient();
-  const log=$("#log");log.innerHTML="";S.msgs.forEach(m=>add(m.r,m.t));if(!S.msgs.length)add("sys","Bemor sizni kutmoqda. Salomlashib, o’z savolingizni bering.");
+  const log=$("#log");log.innerHTML="";S.msgs.forEach(m=>add(m.r,m.t));
+  if(!S.msgs.length)add("sys",t("waiting"));
   $("#e2").textContent="";$("#inp").value="";
-  const hb=$("#hintbox");hb.hidden=!S.hint;hb.textContent=S.hint||"";
+  const hb=$("#hintbox");hb.hidden=!S.hint;hb.textContent=S.hint?t("hintPre")+S.hint:"";
   $("#hintbtn").hidden=S.mode==="imtihon";updHintBtn();
   renderOrders();loadExams();
   show("s2");startTimer();
@@ -409,12 +526,12 @@ function checkResume(){
   const ss=ls.get("vb_sess",null),box=$("#resume");
   if(!ss||!ss.cur){box.hidden=true;return}
   box.hidden=false;box.innerHTML="";
-  box.append(el("b",null,"Yakunlanmagan mashq bor: "+ss.cur.title),el("div",null,ss.msgs.length+" ta xabar, "+(ss.mode==="imtihon"?"imtihon":"mashq")+" rejimi"));
-  const r=el("div","row"),a=el("button","btn sm","Davom ettirish"),b=el("button","btn alt sm","O’chirish");
+  box.append(el("b",null,t("resumeT")+ss.cur.title),el("div",null,t("resumeI",{n:ss.msgs.length,m:t(ss.mode==="imtihon"?"mExam":"mPractice")})));
+  const r=el("div","row"),a=el("button","btn sm",t("resume")),b=el("button","btn alt sm",t("discard"));
   a.onclick=()=>{
     const u=ls.get("vb_user",{});
     if(!$("#fish").value)$("#fish").value=u.fish||"";if(!$("#guruh").value)$("#guruh").value=u.guruh||"";
-    S=ss;box.hidden=true;
+    S=ss;S.til=S.til||"uz";LANG=S.til;applyLang();box.hidden=true;
     if(S.stage==="concl")openConcl();else enterChat();
   };
   b.onclick=()=>{ls.del("vb_sess");box.hidden=true};
@@ -422,16 +539,16 @@ function checkResume(){
 }
 
 /* ---------- suhbat ---------- */
-function add(r,t){const b=el("div","b "+r,t);$("#log").append(b);$("#log").scrollTop=1e6;return b}
+function add(r,text){const b=el("div","b "+r,text);$("#log").append(b);$("#log").scrollTop=1e6;return b}
 async function send(){
-  const t=$("#inp").value.trim();if(!t||busy||!S||S.over)return;
+  const x=$("#inp").value.trim();if(!x||busy||!S||S.over)return;
   busy=true;$("#send").disabled=true;$("#e2").textContent="";$("#inp").value="";
-  const u=add("u",t);S.msgs.push({r:"u",t});const w=add("m","");w.classList.add("typing");w.innerHTML="<i></i><i></i><i></i>";
+  const u=add("u",x);S.msgs.push({r:"u",t:x});const w=add("m","");w.classList.add("typing");w.innerHTML="<i></i><i></i><i></i>";
   try{
     const j=await api({action:"chat",caseId:S.cur.id,messages:S.msgs});
     w.classList.remove("typing");w.textContent=j.reply;S.msgs.push({r:"m",t:j.reply});save();
   }catch(e){
-    u.remove();w.remove();S.msgs.pop();$("#inp").value=t;$("#e2").textContent=e.message;
+    u.remove();w.remove();S.msgs.pop();$("#inp").value=x;$("#e2").textContent=e.message;
   }
   busy=false;$("#send").disabled=false;$("#inp").focus();
 }
@@ -439,23 +556,22 @@ $("#send").onclick=send;
 $("#inp").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}};
 
 /* ---------- tekshiruvlar paneli ---------- */
-const GROUPS=[["🩺","Ko’rik va ko’rsatkichlar"],["🧪","Laboratoriya"],["📈","Instrumental"],["📷","Tasvir"],["📋","Boshqa"]];
 function grp(n){
   n=n.toLowerCase();
-  if(/ko['’]rik|harorat|bosim|puls|vazn|ko['’]rish/.test(n))return 0;
-  if(/rentgen|utt|\bkt\b|mrt|tomograf|exokg|skaner/.test(n))return 3;
-  if(/tahlil|qand|xolesterin|troponin|lipid|biokim|siydik|surtma|ekma|kreatinin|ferment|test|analiz/.test(n))return 1;
-  if(/ekg|spirometr|tonometr|otoskop|mikroskop|endoskop|dermatoskop|audiometr|rinoskop|laringoskop|oftalmoskop/.test(n))return 2;
+  if(/ko['’]rik|harorat|bosim|puls|vazn|ko['’]rish|осмотр|температур|давлен|пульс|вес\b|зрени|острот|examination|temperature|pressure|pulse|weight|acuity/.test(n))return 0;
+  if(/rentgen|utt|\bkt\b|mrt|tomograf|exokg|skaner|рентген|узи|\bкт\b|мрт|томограф|эхокг|x-ray|ultrasound|\bct\b|\bmri\b|echocardio|radiograph|scan/.test(n))return 3;
+  if(/tahlil|qand|xolesterin|troponin|lipid|biokim|siydik|surtma|ekma|kreatinin|ferment|test|analiz|анализ|глюкоз|холестерин|тропонин|мазок|посев|кров|мочи|биохим|blood|urin|glucose|cholesterol|troponin|swab|culture|panel|count/.test(n))return 1;
+  if(/ekg|ecg|экг|spirometr|tonometr|otoskop|mikroskop|endoskop|dermatoskop|audiometr|rinoskop|laringoskop|oftalmoskop|спирометр|тонометр|отоскоп|микроскоп|эндоскоп|дерматоскоп|аудиометр|ринoскоп|ларингоскоп|офтальмоскоп|щелев|spirometry|tonometry|otoscop|microscop|endoscop|dermatoscop|audiometr|slit|ophthalmoscop/.test(n))return 2;
   return 4;
 }
 async function loadExams(){
-  const box=$("#exlist");box.textContent="Yuklanmoqda...";
+  const box=$("#exlist");box.textContent=t("loading");
   try{
     const j=await api({action:"exams",caseId:S.cur.id});EX=j.exams;box.innerHTML="";
-    const by=GROUPS.map(()=>[]);EX.forEach(n=>by[grp(n)].push(n));
+    const by=[[],[],[],[],[]];EX.forEach(n=>by[grp(n)].push(n));
     by.forEach((l,i)=>{
       if(!l.length)return;
-      box.append(el("div","gh",GROUPS[i][0]+" "+GROUPS[i][1]));
+      box.append(el("div","gh",["🩺","🧪","📈","📷","📋"][i]+" "+t("grp"+i)));
       const w=el("div","chips");
       l.forEach(n=>{
         const d=S.orders.some(o=>o.n===n),b=el("button","btn alt sm"+(d?" on":""),(d?"✓ ":"")+n);
@@ -463,7 +579,7 @@ async function loadExams(){
       });
       box.append(w);
     });
-  }catch(e){box.textContent="";const b=el("button","btn alt sm","Qayta yuklash");b.onclick=loadExams;box.append(el("span",null,e.message+" "),b)}
+  }catch(e){box.textContent="";const b=el("button","btn alt sm",t("reload"));b.onclick=loadExams;box.append(el("span",null,e.message+" "),b)}
 }
 async function order(n,b){
   if(!S||S.over)return;
@@ -478,26 +594,26 @@ async function order(n,b){
 function renderOrders(){
   const box=$("#orders");box.innerHTML="";
   if(!S.orders.length)return;
-  box.append(el("h3",null,"Tekshiruv natijalari"));
+  box.append(el("h3",null,t("ordersT")));
   S.orders.forEach(o=>{const d=el("div","ord");d.append(el("b",null,o.n),el("span",null,o.r));box.append(d)});
 }
 
 /* ---------- maslahat ---------- */
-function updHintBtn(){const b=$("#hintbtn");b.textContent="Maslahat ("+S.hints+"/"+HINT_MAX+")";b.disabled=S.hints>=HINT_MAX}
+function updHintBtn(){const b=$("#hintbtn");b.textContent=t("hint")+" ("+S.hints+"/"+HINT_MAX+")";b.disabled=S.hints>=HINT_MAX}
 $("#hintbtn").onclick=async()=>{
   if(!S||S.over||S.hints>=HINT_MAX||busy)return;
   busy=true;const b=$("#hintbtn");b.disabled=true;$("#e2").textContent="";
   try{
     const j=await api({action:"hint",caseId:S.cur.id,messages:S.msgs,orders:S.orders.map(o=>o.n)});
     S.hints++;S.hint=j.hint;save();
-    const hb=$("#hintbox");hb.hidden=false;hb.textContent="Maslahat: "+j.hint;
+    const hb=$("#hintbox");hb.hidden=false;hb.textContent=t("hintPre")+j.hint;
   }catch(e){$("#e2").textContent=e.message}
   busy=false;updHintBtn();
 };
 
 /* ---------- xulosa ---------- */
 $("#fin").onclick=()=>{
-  if(S.msgs.length<2){$("#e2").textContent="Avval bemor bilan suhbatlashing";return}
+  if(S.msgs.length<2){$("#e2").textContent=t("needChat");return}
   S.stage="concl";save();openConcl();
 };
 $("#back").onclick=()=>{S.stage="chat";save();enterChat()};
@@ -505,8 +621,8 @@ $("#back").onclick=()=>{S.stage="chat";save();enterChat()};
 
 $("#ev").onclick=async()=>{
   if(!S)return;
-  if(!$("#k1").value.trim()||!$("#k3").value.trim()){$("#e3").textContent="Tashxis va davo rejasini yozing";return}
-  const b=$("#ev");b.disabled=true;b.textContent="Baholanmoqda...";$("#e3").textContent="";
+  if(!$("#k1").value.trim()||!$("#k3").value.trim()){$("#e3").textContent=t("needConcl");return}
+  const b=$("#ev");b.disabled=true;b.textContent=t("grading");$("#e3").textContent="";
   try{
     const j=await api({action:"evaluate",caseId:S.cur.id,messages:S.msgs,orders:S.orders.map(o=>o.n),
       rejim:S.mode,maslahat:S.hints,daqiqa:Math.round(sec()/60),
@@ -516,7 +632,7 @@ $("#ev").onclick=async()=>{
     h[id]={t:j.result.total,m:j.result.maxTotal,d:Date.now()};ls.set("vb_hist",h);
     stopSession();
   }catch(e){$("#e3").textContent=e.message}
-  b.disabled=false;b.textContent="Yuborish va baholash";
+  b.disabled=false;b.textContent=t("submit");
 };
 
 /* ---------- natija ---------- */
@@ -527,19 +643,19 @@ function ul(h,a){
 function render(r,prev){
   $("#tot").textContent=r.total+" / "+r.maxTotal;
   const c=$("#cmp");
-  if(prev){const d=r.total-prev.t;c.textContent="Oldingi urinish: "+prev.t+" / "+prev.m+" ("+(d>0?"+":"")+d+")"}else c.textContent="";
-  const t=$("#crit");t.innerHTML="";
+  if(prev){const d=r.total-prev.t;c.textContent=t("prev")+prev.t+" / "+prev.m+" ("+(d>0?"+":"")+d+")"}else c.textContent="";
+  const tb=$("#crit");tb.innerHTML="";
   for(const k in r.mezonlar){
     const z=r.mezonlar[k],p=z.max?z.ball/z.max:0,tr=el("tr"),td=el("td"),mt=el("div","meter"),i=el("i",p>=.75?"mg":p>=.5?"mm":"ml");
     i.style.width=Math.round(p*100)+"%";mt.append(i);td.append(el("span",null,z.ball+" / "+z.max),mt);
-    tr.append(el("td",null,NAMES[k]||k),td);t.append(tr);
+    tr.append(el("td",null,I18N[LANG]["c_"+k]||k),td);tb.append(tr);
   }
   $("#det").innerHTML="";
   if(r.izohlar&&r.izohlar.length){
-    $("#det").append(el("b",null,"Suhbat bo’yicha izohlar"));
-    r.izohlar.forEach(x=>{const d=el("div","q");d.append(el("i",null,"["+x.n+"] "+(x.rol==="u"?"Siz: ":"Bemor: ")+"“"+x.matn+"”"),el("span",null,x.izoh));$("#det").append(d)});
+    $("#det").append(el("b",null,t("notes")));
+    r.izohlar.forEach(x=>{const d=el("div","q");d.append(el("i",null,"["+x.n+"] "+(x.rol==="u"?t("you"):t("pat"))+"“"+x.matn+"”"),el("span",null,x.izoh));$("#det").append(d)});
   }
-  ul("Unutilgan muhim savollar",r.unutilgan);ul("Kuchli tomonlar",r.kuchli);ul("Yaxshilash kerak",r.yaxshilash);
+  ul(t("forgot"),r.unutilgan);ul(t("strong"),r.kuchli);ul(t("improve"),r.yaxshilash);
   if(r.izoh)$("#det").append(el("p",null,r.izoh));
   show("s4");
 }
@@ -550,7 +666,7 @@ $("#prt").onclick=()=>print();
 (function init(){
   const u=ls.get("vb_user",{});
   $("#fish").value=u.fish||"";$("#guruh").value=u.guruh||"";$("#kod").value=u.kod||"";
-  syncProfile();checkResume();load();
+  applyLang();syncProfile();checkResume();show("s1");load();
 })();
 </script>
 </body>
