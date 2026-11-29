@@ -243,11 +243,12 @@ table.rt{border-collapse:collapse;width:100%;font-size:13.5px}
       <label>F.I.SH. qidirish<input id="rq" placeholder="Ism"></label>
       <button id="rcsv" class="btn alt">⬇ Excel (CSV)</button>
       <button id="rrefresh" class="btn alt">⟳ Yangilash</button>
+      <button id="rdelall" class="btn alt">🗑 Ko’ringanlarni o’chirish</button>
       <button id="rback" class="btn alt">← Holatlar</button>
     </div>
     <div id="rerr" class="err"></div>
     <div id="rkp" class="kp"></div>
-    <div class="tw"><table class="rt"><thead><tr><th>Vaqt</th><th>F.I.SH.</th><th>Guruh</th><th>Holat</th><th>Rejim</th><th>Ball</th><th>Anam.</th><th>Tekshir.</th><th>Tashxis</th><th>Davo</th><th>Mulo.</th></tr></thead><tbody id="rbody"></tbody></table></div>
+    <div class="tw"><table class="rt"><thead><tr><th>Vaqt</th><th>F.I.SH.</th><th>Guruh</th><th>Holat</th><th>Rejim</th><th>Ball</th><th>Anam.</th><th>Tekshir.</th><th>Tashxis</th><th>Davo</th><th>Mulo.</th><th></th></tr></thead><tbody id="rbody"></tbody></table></div>
     <p class="h" style="margin-top:8px;color:var(--mut);font-size:12.5px">Qatorni bosing: talaba tashxisi, izoh va unutilgan savollar ochiladi. Oxirgi 1500 ta urinish ko’rsatiladi.</p>
   </div>
 </section>
@@ -333,13 +334,25 @@ function drawRes(){
     const tr=el("tr","cl");
     [r.vaqt,r.fish,r.guruh,r.holat,r.rejim].forEach(x=>tr.append(el("td",null,x)));
     [r.ball,r.anamnez,r.tekshiruv,r.tashxis,r.davo,r.muloqot].forEach(x=>tr.append(el("td","n",x)));
-    const dt=el("tr","dt");dt.hidden=true;const td=el("td");td.colSpan=11;
+    const dtd=el("td"),db=el("button","btn alt sm","🗑");db.title="Shu natijani o’chirish";
+    db.onclick=ev=>{ev.stopPropagation();delRes([r],"“"+r.fish+"” ("+r.vaqt+") natijasi o’chirilsin?")};
+    dtd.append(db);tr.append(dtd);
+    const dt=el("tr","dt");dt.hidden=true;const td=el("td");td.colSpan=12;
     [["Talaba tashxisi",r.talaba_tashxisi],["Unutilgan savollar",r.unutilgan],["Izoh",r.izoh],["Maslahat soni / davomiylik",r.maslahat+" / "+r.daqiqa+" daq"]]
       .forEach(a=>{const p=el("div");const s=el("b",null,a[0]+": ");p.append(s,document.createTextNode(a[1]||"—"));td.append(p)});
     dt.append(td);tr.onclick=()=>{dt.hidden=!dt.hidden};b.append(tr,dt);
   });
-  if(!L.length){const tr=el("tr"),td=el("td","",RES.length?"Filtrga mos natija yo’q":"Hali natija yo’q");td.colSpan=11;tr.append(td);b.append(tr)}
+  if(!L.length){const tr=el("tr"),td=el("td","",RES.length?"Filtrga mos natija yo’q":"Hali natija yo’q");td.colSpan=12;tr.append(td);b.append(tr)}
 }
+
+async function delRes(list,msg){
+  if(!list.length||!confirm(msg+"\n\nBu amalni bekor qilib bo’lmaydi (Sheets’dan ham o’chadi)."))return;
+  $("#rerr").textContent="";
+  try{const j=await api({action:"oq_result_delete",items:list.map(r=>({row:r.row,vaqt:r.vaqt,fish:r.fish}))});
+    await loadRes();if(j.deleted<list.length)$("#rerr").textContent="O’chirildi: "+j.deleted+" / "+list.length+". Qolganlari o’zgargan edi, sahifa yangilandi."}
+  catch(e){$("#rerr").textContent=e.message}
+}
+$("#rdelall").onclick=()=>{const L=resList();delRes(L,"Filtrga mos "+L.length+" ta natija o’chirilsin"+(L.length===RES.length?" (HAMMASI)":"")+"?")};
 $("#resbtn").onclick=()=>{view("vres");loadRes()};
 $("#rback").onclick=()=>view("vlist");
 $("#rrefresh").onclick=loadRes;
