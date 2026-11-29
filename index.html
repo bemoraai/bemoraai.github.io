@@ -175,6 +175,15 @@ ul{margin:4px 0 14px;padding-left:20px}li{margin:3px 0}
 .lang button:hover{background:rgba(255,255,255,.28)}
 .lang button.on{background:#fff;color:#0a514e}
 
+
+/* o'qituvchi kirishi (kichik, diqqatni tortmaydi) */
+#tf{max-width:1280px;margin:0 auto;padding:0 16px 28px;text-align:center}
+#tbtn{background:none;border:0;font:inherit;font-size:12px;color:var(--mut);opacity:.55;cursor:pointer;padding:6px 10px;border-radius:8px}
+#tbtn:hover,#tbtn:focus-visible{opacity:1;text-decoration:underline}
+#tdlg{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:20px;width:min(360px,92vw);box-shadow:var(--sh2)}
+#tdlg::backdrop{background:rgba(8,20,22,.55)}
+#tdlg h3{margin:0 0 10px}#tdlg input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--inp);border-radius:10px;background:var(--card);color:var(--ink);margin-bottom:10px}
+#tdlg .row{display:flex;gap:8px;justify-content:flex-end}#terr{color:var(--err);font-size:13px;min-height:18px;margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -259,6 +268,15 @@ ul{margin:4px 0 14px;padding-left:20px}li{margin:3px 0}
 </section>
 
 </main>
+<footer id="tf"><button id="tbtn" type="button">O’qituvchi</button></footer>
+<dialog id="tdlg">
+  <form method="dialog" id="tform">
+    <h3>O’qituvchi paneli</h3>
+    <input id="tcode" type="password" autocomplete="off" placeholder="O’qituvchi kodi">
+    <div id="terr"></div>
+    <div class="row"><button type="button" id="tcancel" class="btn alt">Bekor qilish</button><button type="submit" id="tgo" class="btn">Kirish</button></div>
+  </form>
+</dialog>
 <script>
 const API="https://script.google.com/macros/s/AKfycby4VBTrOO-QA5ibi6kn5qB-zqimeP99_9LREc-k01VPfKx65pKEvSKXXThyrko0f1o/exec";
 const $=s=>document.querySelector(s);
@@ -667,6 +685,25 @@ $("#prt").onclick=()=>print();
   const u=ls.get("vb_user",{});
   $("#fish").value=u.fish||"";$("#guruh").value=u.guruh||"";$("#kod").value=u.kod||"";
   applyLang();syncProfile();checkResume();show("s1");load();
+})();
+
+/* ---- o'qituvchi kirishi: kod serverda tekshiriladi, to'g'ri bo'lsa panelga o'tadi ---- */
+(function(){
+  const d=document.getElementById("tdlg"),c=document.getElementById("tcode"),e=document.getElementById("terr"),g=document.getElementById("tgo");
+  document.getElementById("tbtn").onclick=()=>{c.value="";e.textContent="";d.showModal();c.focus()};
+  document.getElementById("tcancel").onclick=()=>d.close();
+  document.getElementById("tform").onsubmit=async ev=>{
+    ev.preventDefault();
+    const code=c.value.trim();if(!code){e.textContent="Kodni kiriting";return}
+    g.disabled=true;e.textContent="Tekshirilmoqda...";
+    try{
+      const r=await fetch(API,{method:"POST",body:JSON.stringify({action:"oq_list",oq:code})});
+      const j=await r.json();
+      if(!j.ok)throw new Error(j.error||"Xato");
+      try{sessionStorage.setItem("oq",code)}catch(x){}
+      location.href="oqituvchi.html";
+    }catch(x){e.textContent=x.message||"Serverga ulanib bo’lmadi";g.disabled=false}
+  };
 })();
 </script>
 </body>
