@@ -185,6 +185,16 @@ select:focus{outline:0;border-color:var(--pri);box-shadow:var(--ring)}
 .okb{color:var(--ok-fg);background:var(--ok-bg);border-radius:var(--r-s);padding:8px 12px;margin-bottom:12px}
 small.h{display:block;color:var(--mut);font-weight:400;margin-top:2px}
 @media(max-width:700px){.grid2{grid-template-columns:1fr}.ex{grid-template-columns:1fr}}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:12px}
+table.rt{border-collapse:collapse;width:100%;font-size:13.5px}
+.rt th,.rt td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.rt th{position:sticky;top:0;background:var(--pri-l);font-weight:600}
+.rt tr.cl{cursor:pointer}.rt tr.cl:hover td{background:var(--pri-l)}
+.rt td.n{text-align:right;font-variant-numeric:tabular-nums}
+.rt tr.dt td{white-space:normal;background:var(--bub);font-size:13px}
+.kp{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.kp div{background:var(--pri-l);border-radius:10px;padding:8px 14px;min-width:120px}
+.kp b{display:block;font-size:20px}.kp span{font-size:12px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -206,6 +216,7 @@ small.h{display:block;color:var(--mut);font-weight:400;margin-top:2px}
       <label>Yo’nalish<select id="ffan"></select></label>
       <button id="newai" class="btn">✨ AI bilan yangi holat</button>
       <button id="newman" class="btn alt">➕ Qo’lda</button>
+      <button id="resbtn" class="btn alt">📊 Natijalar</button>
     </div>
     <div id="gen" class="note" hidden>
       <b>AI bilan holat yozish</b>
@@ -220,6 +231,24 @@ small.h{display:block;color:var(--mut);font-weight:400;margin-top:2px}
     <div id="ok1" class="okb" hidden></div>
     <div id="clist"></div>
     <div id="e1" class="err"></div>
+  </div>
+</section>
+
+<section id="vres" hidden>
+  <div class="card">
+    <h2>Talabalar natijalari</h2>
+    <div class="bar">
+      <label>Guruh<select id="rg"></select></label>
+      <label>Rejim<select id="rr"><option value="">Hammasi</option><option value="exam">Imtihon</option><option value="practice">Mashq</option></select></label>
+      <label>F.I.SH. qidirish<input id="rq" placeholder="Ism"></label>
+      <button id="rcsv" class="btn alt">⬇ Excel (CSV)</button>
+      <button id="rrefresh" class="btn alt">⟳ Yangilash</button>
+      <button id="rback" class="btn alt">← Holatlar</button>
+    </div>
+    <div id="rerr" class="err"></div>
+    <div id="rkp" class="kp"></div>
+    <div class="tw"><table class="rt"><thead><tr><th>Vaqt</th><th>F.I.SH.</th><th>Guruh</th><th>Holat</th><th>Rejim</th><th>Ball</th><th>Anam.</th><th>Tekshir.</th><th>Tashxis</th><th>Davo</th><th>Mulo.</th></tr></thead><tbody id="rbody"></tbody></table></div>
+    <p class="h" style="margin-top:8px;color:var(--mut);font-size:12.5px">Qatorni bosing: talaba tashxisi, izoh va unutilgan savollar ochiladi. Oxirgi 1500 ta urinish ko’rsatiladi.</p>
   </div>
 </section>
 
@@ -272,9 +301,56 @@ async function api(o){
   if(!j.ok)throw new Error(j.error||"Xato");
   return j;
 }
-function view(id){["vlogin","vlist","vedit"].forEach(x=>$("#"+x).hidden=x!==id);$("#who").textContent=id==="vlogin"?"":"Chiqish";scrollTo(0,0)}
+function view(id){["vlogin","vlist","vedit","vres"].forEach(x=>$("#"+x).hidden=x!==id);$("#who").textContent=id==="vlogin"?"":"Chiqish";scrollTo(0,0)}
 $("#who").style.cursor="pointer";
 $("#who").onclick=()=>{if(!T.code)return;T.code="";try{sessionStorage.removeItem("oq")}catch(e){}view("vlogin")};
+
+
+/* ---- natijalar ---- */
+let RES=[];
+const rm=x=>x.length?Math.round(x.reduce((a,b)=>a+b,0)/x.length*10)/10:0;
+async function loadRes(){
+  $("#rerr").textContent="";$("#rbody").innerHTML="";
+  try{
+    const j=await api({action:"oq_results"});RES=j.rows||[];
+    const cur=$("#rg").value,gs=[...new Set(RES.map(r=>r.guruh).filter(Boolean))].sort();
+    $("#rg").innerHTML="";const o=el("option",null,"Hammasi");o.value="";$("#rg").append(o);
+    gs.forEach(g=>{const p=el("option",null,g);p.value=g;$("#rg").append(p)});
+    if(gs.indexOf(cur)>=0)$("#rg").value=cur;
+    drawRes();
+  }catch(e){$("#rerr").textContent=e.message}
+}
+function resList(){
+  const g=$("#rg").value,m=$("#rr").value,q=$("#rq").value.trim().toLowerCase();
+  return RES.filter(r=>(!g||r.guruh===g)&&(!m||String(r.rejim).toLowerCase().indexOf(m)===0||(m==="exam"&&/imtihon|exam/i.test(r.rejim))||(m==="practice"&&/mashq|practice/i.test(r.rejim)))&&(!q||r.fish.toLowerCase().indexOf(q)>=0));
+}
+function drawRes(){
+  const L=resList(),b=$("#rbody");b.innerHTML="";
+  const kp=$("#rkp");kp.innerHTML="";
+  [[L.length,"urinish"],[new Set(L.map(r=>r.fish)).size,"talaba"],[rm(L.map(r=>r.ball)),"o’rtacha ball"],[L.length?Math.max.apply(null,L.map(r=>r.ball)):0,"eng yuqori ball"]]
+    .forEach(a=>{const d=el("div");d.append(el("b",null,a[0]),el("span",null,a[1]));kp.append(d)});
+  L.slice(0,300).forEach(r=>{
+    const tr=el("tr","cl");
+    [r.vaqt,r.fish,r.guruh,r.holat,r.rejim].forEach(x=>tr.append(el("td",null,x)));
+    [r.ball,r.anamnez,r.tekshiruv,r.tashxis,r.davo,r.muloqot].forEach(x=>tr.append(el("td","n",x)));
+    const dt=el("tr","dt");dt.hidden=true;const td=el("td");td.colSpan=11;
+    [["Talaba tashxisi",r.talaba_tashxisi],["Unutilgan savollar",r.unutilgan],["Izoh",r.izoh],["Maslahat soni / davomiylik",r.maslahat+" / "+r.daqiqa+" daq"]]
+      .forEach(a=>{const p=el("div");const s=el("b",null,a[0]+": ");p.append(s,document.createTextNode(a[1]||"—"));td.append(p)});
+    dt.append(td);tr.onclick=()=>{dt.hidden=!dt.hidden};b.append(tr,dt);
+  });
+  if(!L.length){const tr=el("tr"),td=el("td","",RES.length?"Filtrga mos natija yo’q":"Hali natija yo’q");td.colSpan=11;tr.append(td);b.append(tr)}
+}
+$("#resbtn").onclick=()=>{view("vres");loadRes()};
+$("#rback").onclick=()=>view("vlist");
+$("#rrefresh").onclick=loadRes;
+$("#rg").onchange=$("#rr").onchange=drawRes;$("#rq").oninput=drawRes;
+$("#rcsv").onclick=()=>{
+  const H=["Vaqt","FISH","Guruh","Holat","Fan","Rejim","Ball","Anamnez","Tekshiruv","Tashxis","Davo","Muloqot","Talaba tashxisi","Unutilgan savollar","Izoh","Maslahat","Daqiqa"];
+  const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+  const rows=resList().map(r=>[r.vaqt,r.fish,r.guruh,r.holat,r.fan,r.rejim,r.ball,r.anamnez,r.tekshiruv,r.tashxis,r.davo,r.muloqot,r.talaba_tashxisi,r.unutilgan,r.izoh,r.maslahat,r.daqiqa].map(q).join(","));
+  const blob=new Blob(["\ufeff"+[H.map(q).join(",")].concat(rows).join("\r\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="natijalar.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
 
 /* ---- kirish ---- */
 async function login(code){
